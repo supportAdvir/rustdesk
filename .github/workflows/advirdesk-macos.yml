@@ -67,7 +67,8 @@ jobs:
           arch: x86_64
           vcpkg-triplet: x64-osx
         - target: aarch64-apple-darwin
-          os: macos-15
+          # macos-15 arm64 ficou 3 vezes sem runner livre ("not acquired... capacity constraints")
+          os: macos-14
           extra-build-args: --screencapturekit
           arch: aarch64
           vcpkg-triplet: arm64-osx
@@ -128,6 +129,13 @@ jobs:
         unzip nasm-2.16.03-macosx.zip
         sudo cp nasm-2.16.03/nasm /usr/local/bin/nasm
         nasm --version
+    - name: Usar o Xcode 16 mais recente (o macos-14 arranca com o 15; o Flutter 3.44 pede 16)
+      if: ${{ matrix.job.os == 'macos-14' }}
+      run: |
+        xcode=$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)
+        test -n "$xcode" || { echo 'Nao ha Xcode 16 nesta imagem'; ls -d /Applications/Xcode*.app; exit 1; }
+        sudo xcode-select -s "$xcode/Contents/Developer"
+        xcodebuild -version
     - name: Install flutter
       uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
       with:
