@@ -2989,7 +2989,9 @@ impl LoginConfigHandler {
         self.peer_relay =
             config::option2bool("force-always-relay", &self.get_option("force-always-relay"))
                 || force_relay;
-        self.policy_relay = self.peer_relay || Config::is_proxy();
+        self.policy_relay = self.peer_relay
+            || Config::is_proxy()
+            || LocalConfig::get_option(keys::OPTION_ALLOW_ALWAYS_RELAY) == "Y";
         self.force_relay = self.policy_relay || use_ws();
         if let Some((real_id, server, key)) = &self.other_server {
             let other_server_key = self.get_option("other-server-key");

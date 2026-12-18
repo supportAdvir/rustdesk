@@ -183,6 +183,7 @@ const String kOptionAllowSyncClipboardBetweenSessions =
     "allow-sync-clipboard-between-sessions";
 const String kOptionEnableWebrtc = "enable-webrtc";
 const String kOptionRelayFallbackDelay = "relay-fallback-delay";
+const String kOptionAllowAlwaysRelay = "allow-always-relay";
 const String kOptionEnableTrustedDevices = "enable-trusted-devices";
 const String kOptionTrustedDeviceExpiration = "trusted-device-expiration-days";
 const String kOptionShowVirtualMouse = "show-virtual-mouse";

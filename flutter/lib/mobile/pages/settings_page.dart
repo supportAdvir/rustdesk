@@ -105,6 +105,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
   var _disableUdp = false;
   var _enableIpv6Punch = false;
   var _enableWebrtc = false;
+  var _allowAlwaysRelay = false;
   var _isUsingPublicServer = false;
   var _allowAskForNoteAtEndOfConnection = false;
   var _preventSleepWhileConnected = true;
@@ -149,6 +150,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
     _enableUdpPunch = mainGetLocalBoolOptionSync(kOptionEnableUdpPunch);
     _enableIpv6Punch = mainGetLocalBoolOptionSync(kOptionEnableIpv6Punch);
     _enableWebrtc = mainGetLocalBoolOptionSync(kOptionEnableWebrtc);
+    _allowAlwaysRelay = mainGetLocalBoolOptionSync(kOptionAllowAlwaysRelay);
     _allowAskForNoteAtEndOfConnection =
         mainGetLocalBoolOptionSync(kOptionAllowAskForNoteAtEndOfConnection);
     _preventSleepWhileConnected =
@@ -894,6 +896,21 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                           mainGetLocalBoolOptionSync(kOptionEnableWebrtc);
                       setState(() {
                         _enableWebrtc = newValue;
+                      });
+                    },
+            ),
+          if (!incomingOnly)
+            SettingsTile.switchTile(
+              title: Text(translate('Always connect via relay')),
+              initialValue: _allowAlwaysRelay,
+              onToggle: isOptionFixed(kOptionAllowAlwaysRelay)
+                  ? null
+                  : (v) async {
+                      await mainSetLocalBoolOption(kOptionAllowAlwaysRelay, v);
+                      final newValue =
+                          mainGetLocalBoolOptionSync(kOptionAllowAlwaysRelay);
+                      setState(() {
+                        _allowAlwaysRelay = newValue;
                       });
                     },
             ),

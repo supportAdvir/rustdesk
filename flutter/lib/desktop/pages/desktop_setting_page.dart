@@ -632,6 +632,12 @@ class _GeneralState extends State<_General> {
           kOptionEnableIpv6Punch,
           isServer: false,
         ),
+        _OptionCheckBox(
+          context,
+          'Always connect via relay',
+          kOptionAllowAlwaysRelay,
+          isServer: false,
+        ),
       ],
       if (!incomingOnly) ...webrtcOptions(context),
       if (!isWeb && !incomingOnly)
